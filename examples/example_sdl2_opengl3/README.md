@@ -3,11 +3,11 @@
 
 ## Windows with Visual Studio's IDE
 
-Use the provided project file (.vcxproj). Add to solution (imgui_examples.sln) if necessary.
+Use the provided project file (.vcxproj). Add it to the solution (imgui_examples.sln) if necessary.
 
 ## Windows with Visual Studio's CLI
 
-Use build_win32.bat or directly:
+Use build_win.bat or directly:
 ```
 set SDL2_DIR=path_to_your_sdl2_folder
 cl /Zi /MD /utf-8 /I.. /I..\.. /I%SDL2_DIR%\include main.cpp ..\..\backends\imgui_impl_sdl2.cpp ..\..\backends\imgui_impl_opengl3.cpp ..\..\imgui*.cpp /FeDebug/example_sdl2_opengl3.exe /FoDebug/ /link /libpath:%SDL2_DIR%\lib\x86 SDL2.lib SDL2main.lib opengl32.lib /subsystem:console
@@ -48,7 +48,7 @@ You need to install Emscripten from https://emscripten.org/docs/getting_started/
 **Running an Emscripten project**
 
 To run on a local machine:
-- `make -f Makefile.emscripten serve` will use Python3 to spawn a local webserver, you can then browse http://localhost:8000 to access your build.
+- `make -f Makefile.emscripten serve` will use Python3 to spawn a local webserver; you can then browse http://localhost:8000 to access your build.
 - Otherwise, generally you will need a local webserver. Quoting [https://emscripten.org/docs/getting_started](https://emscripten.org/docs/getting_started/Tutorial.html#generating-html):<br>
 _"Unfortunately several browsers (including Chrome, Safari, and Internet Explorer) do not support file:// [XHR](https://emscripten.org/docs/site/glossary.html#term-xhr) requests, and can’t load extra files needed by the HTML (like a .wasm file, or packaged file data as mentioned lower down). For these browsers you’ll need to serve the files using a [local webserver](https://emscripten.org/docs/getting_started/FAQ.html#faq-local-webserver) and then open http://localhost:8000/hello.html."_
 - Emscripten SDK has a handy `emrun` command: `emrun web/index.html --browser firefox` which will spawn a temporary local webserver (in Firefox). See https://emscripten.org/docs/compiling/Running-html-files-with-emrun.html for details.
