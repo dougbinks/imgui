@@ -3565,7 +3565,7 @@ static void DemoWindowWidgetsSelectionAndMultiSelect(ImGuiDemoWindowData* demo_d
             // Use default selection.Adapter: Pass index to SetNextItemSelectionUserData(), store index in Selection
             static ImVector<int> items;
             static int items_next_id = 0;
-            if (items_next_id == 0) { for (int n = 0; n < 1000; n++) { items.push_back(items_next_id++); } }
+            if (items_next_id == 0) { for (int n = 0; n < 10; n++) { items.push_back(items_next_id++); } }
             static ExampleSelectionWithDeletion selection;
             static bool request_deletion_from_menu = false; // Queue deletion triggered from context menu
 
@@ -3573,7 +3573,7 @@ static void DemoWindowWidgetsSelectionAndMultiSelect(ImGuiDemoWindowData* demo_d
 
             const float items_height = (widget_type == WidgetType_TreeNode) ? ImGui::GetTextLineHeight() : ImGui::GetTextLineHeightWithSpacing();
             ImGui::SetNextWindowContentSize(ImVec2(0.0f, items.Size * items_height));
-            if (ImGui::BeginChild("##Basket", ImVec2(-FLT_MIN, ImGui::GetFontSize() * 20), ImGuiChildFlags_FrameStyle | ImGuiChildFlags_ResizeY))
+            if (ImGui::BeginChild("##Basket", ImVec2(-FLT_MIN, ImGui::GetFontSize() * 30), ImGuiChildFlags_FrameStyle | ImGuiChildFlags_ResizeY))
             {
                 ImVec2 color_button_sz(ImGui::GetFontSize(), ImGui::GetFontSize());
                 if (widget_type == WidgetType_TreeNode)
@@ -3688,17 +3688,17 @@ static void DemoWindowWidgetsSelectionAndMultiSelect(ImGuiDemoWindowData* demo_d
                         if (widget_type == WidgetType_TreeNode && item_is_open)
                             ImGui::TreePop();
 
-                        // Right-click: context menu
-                        if (ImGui::BeginPopupContextItem())
-                        {
-                            ImGui::BeginDisabled(!use_deletion || selection.Size == 0);
-                            sprintf(label, "Delete %d item(s)###DeleteSelected", selection.Size);
-                            if (ImGui::Selectable(label))
-                                request_deletion_from_menu = true;
-                            ImGui::EndDisabled();
-                            ImGui::Selectable("Close");
-                            ImGui::EndPopup();
-                        }
+                        // // Right-click: context menu
+                        // if (ImGui::BeginPopupContextItem())
+                        // {
+                        //     ImGui::BeginDisabled(!use_deletion || selection.Size == 0);
+                        //     sprintf(label, "Delete %d item(s)###DeleteSelected", selection.Size);
+                        //     if (ImGui::Selectable(label))
+                        //         request_deletion_from_menu = true;
+                        //     ImGui::EndDisabled();
+                        //     ImGui::Selectable("Close");
+                        //     ImGui::EndPopup();
+                        // }
 
                         // Demo content within a table
                         if (show_in_table)
@@ -3731,7 +3731,24 @@ static void DemoWindowWidgetsSelectionAndMultiSelect(ImGuiDemoWindowData* demo_d
 
                 if (widget_type == WidgetType_TreeNode)
                     ImGui::PopStyleVar();
+
+
+                // New Test code popup below:
+                static bool clicked = false;
+                ImGui::Checkbox("Clicked", &clicked);
+                // Right-click: context menu for test
+                if (ImGui::BeginPopupContextWindow("Test Empty Space Menu"))
+                {
+                    if( ImGui::MenuItem( "Toggle Clicked" ) )
+                    {
+                        clicked = !clicked;
+                    }
+                    ImGui::EndPopup();
+                }
             }
+
+
+
             ImGui::EndChild();
             ImGui::TreePop();
         }
